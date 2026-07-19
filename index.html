@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>掌上医观—Toobey - 下载</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'Microsoft YaHei','PingFang SC',sans-serif;
+  background:linear-gradient(135deg,#0a1628 0%,#1a1a3e 50%,#0d1b2a 100%);
+  min-height:100vh;color:#e0e6f0}
+.header{padding:40px 20px;text-align:center}
+.header h1{font-size:28px;font-weight:700;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .sub{color:#667799;font-size:14px;margin-top:6px}
+.container{max-width:800px;margin:0 auto;padding:0 20px}
+
+.card{background:rgba(20,30,60,0.5);border:1px solid rgba(0,180,255,0.12);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h2{font-size:16px;color:#00d4ff;margin-bottom:10px}
+.card p{font-size:13px;color:#c8d0e0;line-height:1.7}
+
+.dl-btn{display:inline-block;padding:14px 36px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;border:none;
+  background:linear-gradient(135deg,#00d4ff,#7b68ee);color:#fff;box-shadow:0 4px 20px rgba(0,212,255,0.3);
+  text-decoration:none;transition:.2s}
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(0,212,255,0.45)}
+
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.f-item{padding:12px;background:rgba(10,22,40,0.3);border-radius:8px;border:1px solid rgba(0,180,255,0.06)}
+.f-item .fi{font-size:20px;margin-bottom:4px}
+.f-item .ft{font-size:12px;color:#8899bb}
+.f-item .fd{font-size:11px;color:#667799;margin-top:2px}
+
+.steps{padding:0;list-style:none}
+.steps li{padding:8px 0;font-size:13px;color:#c8d0e0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.steps li:last-child{border:0}
+.steps .sn{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;
+  background:rgba(0,212,255,0.1);color:#00d4ff;font-size:11px;font-weight:700;margin-right:8px}
+
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.file-tag{padding:4px 12px;border-radius:6px;font-size:11px;background:rgba(0,180,255,0.06);border:1px solid rgba(0,180,255,0.1);color:#8899bb}
+
+.warn-box{padding:10px;background:rgba(255,100,50,0.06);border:1px solid rgba(255,100,50,0.1);border-radius:8px;font-size:12px;color:#cc9977;margin-top:10px}
+.warn-box strong{color:#ee8866}
+
+.footer{text-align:center;padding:40px 0;font-size:11px;color:#556677}
+@media(max-width:600px){.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>掌上医观 — Toobey</h1>
+  <div class="sub">AI 掌诊分析系统 v2.1 · 免费下载</div>
+</div>
+<div class="container">
+
+  <div class="card" style="text-align:center">
+    <p style="margin-bottom:16px">上传手部照片，AI 自动分析气色、掌纹、指甲、微循环，<br>输出健康评分 + 体质判定 + 个性化养生方案。</p>
+    <a class="dl-btn" href="https://github.com/toobey521/palm-health-analyzer/releases/download/v2.1/掌上医观-Toobey.exe" target="_blank">⬇ 下载 EXE (15MB)</a>
+    <div class="warn-box">
+      <strong>⚠ 首次运行提示：</strong>Windows 可能弹出"Windows 已保护你的电脑"，<br>
+      点击 <strong>"更多信息" → "仍要运行"</strong> 即可。<br>
+      这是因 exe 无数字签名，并非病毒。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>核心功能</h2>
+    <div class="features">
+      <div class="f-item"><div class="fi">🎨</div><div class="ft">气色分析</div><div class="fd">大鱼际/小鱼际/掌心颜色评分</div></div>
+      <div class="f-item"><div class="fi">✋</div><div class="ft">掌纹识别</div><div class="fd">生命线/智慧线/感情线异常检测</div></div>
+      <div class="f-item"><div class="fi">🩸</div><div class="ft">微循环评估</div><div class="fd">手背青筋/水肿/淤堵指数</div></div>
+      <div class="f-item"><div class="fi">💅</div><div class="ft">甲相分析</div><div class="fd">月牙/竖纹/凹陷/代谢评分</div></div>
+      <div class="f-item"><div class="fi">🏥</div><div class="ft">体质判定</div><div class="fd">九种中医体质加权识别</div></div>
+      <div class="f-item"><div class="fi">📋</div><div class="ft">养生方案</div><div class="fd">饮食/起居/运动个性化建议</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>使用步骤</h2>
+    <ol class="steps">
+      <li><span class="sn">1</span>下载 EXE，双击运行（无需安装 Python）</li>
+      <li><span class="sn">2</span>弹出控制台窗口，自动打开浏览器</li>
+      <li><span class="sn">3</span>在页面配置 API Key（推荐 SiliconFlow 免费额度）</li>
+      <li><span class="sn">4</span>上传手部照片，点击"开始分析"</li>
+      <li><span class="sn">5</span>查看健康报告，关窗口即停止服务</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>文件清单</h2>
+    <div class="files">
+      <span class="file-tag">掌上医观-Toobey.exe (15MB)</span>
+      <span class="file-tag">使用说明书.docx (38KB)</span>
+      <span class="file-tag">启动掌上医观.bat</span>
+      <span class="file-tag">掌上医观-Toobey.hta</span>
+    </div>
+    <div class="warn-box" style="margin-top:12px">
+      <strong>⚡ 系统要求：</strong>Windows 10/11 · 需要互联网连接（调用 AI API）· 无需安装 Python
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>免责声明</h2>
+    <p>本软件基于 AI 视觉识别技术，参考中医掌诊及现代医学研究。<br>
+    所有分析结果为<strong>养生参考</strong>，不包含疾病诊断，<strong>不能替代专业医疗</strong>。<br>
+    如有身体不适请及时就医。</p>
+  </div>
+
+</div>
+<div class="footer">Toobey Network Technology Co., Ltd. · 2026</div>
+</body>
+</html>
