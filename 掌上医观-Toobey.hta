@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>掌上医观—Toobey</title>
+<HTA:APPLICATION ID="PA" APPLICATIONNAME="掌上医观-Toobey" BORDER="thin" CAPTION="yes" SHOWINTASKBAR="yes" SINGLEINSTANCE="yes" SYSMENU="yes" WINDOWSTATE="minimize">
+<style>
+body{font-family:'Microsoft YaHei',sans-serif;text-align:center;padding:30px;background:#0a1628;color:#e0e6f0}
+h1{font-size:24px;font-weight:700;background:linear-gradient(135deg,#00d4ff,#7b68ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{color:#667799;font-size:13px;margin-bottom:16px}
+#status{color:#8899bb;font-size:14px;margin:12px 0}
+.btn{display:inline-block;padding:10px 28px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;border:none;margin:5px}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,#00d4ff,#7b68ee);color:#fff;box-shadow:0 0 16px rgba(0,212,255,0.35)}
+.btn-sec{background:#1a2340;color:#8899bb;border:1px solid rgba(0,180,255,0.15)}
+.btn-sec:hover{border-color:#00d4ff;color:#00d4ff}
+#log{margin-top:16px;font-size:12px;color:#667799;font-family:monospace;text-align:left;max-width:500px;margin:16px auto;max-height:160px;overflow-y:auto}
+</style>
+</head>
+<body>
+<h1>掌上医观<span style="font-size:14px;color:#667799;">—Toobey</span></h1>
+<div class="sub">AI 掌诊分析系统 v2.1</div>
+<div class="status" id="status">点击下方按钮启动</div>
+<p>
+  <button class="btn btn-primary" id="btnStart" onclick="startApp()">▶ 启动服务</button>
+  <button class="btn btn-sec" onclick="openBrowser()">🌐 打开浏览器</button>
+  <button class="btn btn-sec" onclick="stopApp()">⏹ 停止</button>
+</p>
+<div id="log"></div>
+
+<script>
+try {
+  var shell = new ActiveXObject("WScript.Shell");
+  var fso = new ActiveXObject("Scripting.FileSystemObject");
+} catch(e) {
+  alert("无法创建系统对象，HTA可能被安全软件拦截");
+}
+
+// ===== 路径定义（自动检测 HTA 所在目录）=====
+var projectDir = window.location.pathname;
+if (projectDir.indexOf("file:///") === 0) projectDir = projectDir.substring(8);
+else if (projectDir.indexOf("file://") === 0) projectDir = projectDir.substring(7);
+projectDir = projectDir.replace(/掌上医观-Toobey\.hta$/i, "").replace(/[/\\]$/, "");
+var exePath = projectDir + "\\dist\\掌上医观-Toobey.exe";
+var pidFile = projectDir + "\\server.pid";
+
+var isRunning = false;
+
+function log(msg) {
+  var el = document.getElementById('log');
+  el.innerHTML += '<div>' + new Date().toLocaleTimeString() + ' - ' + msg + '</div>';
+  el.scrollTop = el.scrollHeight;
+}
+
+function stopServer() {
+  try {
+    if (fso.FileExists(pidFile)) {
+      var f = fso.OpenTextFile(pidFile, 1);
+      var c = f.ReadLine(); f.Close();
+      if (c && c.indexOf(",") > 0) {
+        shell.Run("taskkill /F /PID " + c.split(",")[0] + " 2>nul", 0, false);
+      }
+      try { fso.DeleteFile(pidFile, true); } catch(e) {}
+    }
+  } catch(e) {}
+}
+
+function startApp() {
+  if (isRunning) return;
+  
+  // 检查 exe 是否存在
+  if (!fso.FileExists(exePath)) {
+    alert("未找到: " + exePath);
+    log("exe 未找到");
+    return;
+  }
+  
+  stopServer();
+  isRunning = true;
+  document.getElementById('status').textContent = '正在启动...';
+  document.getElementById('btnStart').disabled = true;
+  log("启动服务...");
+
+  // 启动 exe（隐藏窗口模式运行，因为是控制台应用）
+  shell.Run('"' + exePath + '"', 0, false);
+  log("exe 已启动");
+  
+  // 端口检测
+  setTimeout(function() {
+    var attempts = 0;
+    function checkPort() {
+      attempts++;
+      try {
+        var http = new ActiveXObject("MSXML2.ServerXMLHTTP.6.0");
+        http.open("GET", "http://127.0.0.1:5601", false);
+        http.send();
+        shell.Run("http://127.0.0.1:5601", 1, false);
+        document.getElementById('status').textContent = '运行中 (端口 5601)';
+        document.getElementById('btnStart').disabled = false;
+        log("✅ 服务启动成功，已打开 http://127.0.0.1:5601");
+        return;
+      } catch(e) {
+        if (attempts < 6) {
+          setTimeout(checkPort, 3000);
+        } else {
+          document.getElementById('status').textContent = '⚠️ 启动超时';
+          document.getElementById('btnStart').disabled = false;
+          log("❌ 服务启动失败，exe可能被安全软件拦截");
+          isRunning = false;
+        }
+      }
+    }
+    checkPort();
+  }, 8000);
+}
+
+function openBrowser() {
+  shell.Run("http://127.0.0.1:5601", 1, false);
+  log("打开浏览器");
+}
+
+function stopApp() {
+  stopServer();
+  isRunning = false;
+  document.getElementById('status').textContent = '已停止';
+  document.getElementById('btnStart').disabled = false;
+  log("服务已停止");
+}
+
+window.onbeforeunload = function() { try { stopServer(); } catch(e) {} };
+document.onselectstart = function() { return false; };
+
+log("项目: " + projectDir);
+</script>
+</body>
+</html>
